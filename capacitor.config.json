@@ -1,6 +1,6 @@
 {
-  "appId": "com.Dabbawala Express Rush Hour 3D.game",
+  "appId": "com.dabbawalaexpressrushhour3d.game",
   "appName": "Dabbawala Express Rush Hour 3D",
   "webDir": "www",
-  "bundledWebRuntime": false
+  "bundledWebRuntime": 
 }
