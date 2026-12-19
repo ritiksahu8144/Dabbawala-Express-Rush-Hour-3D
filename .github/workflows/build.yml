@@ -33,13 +33,13 @@ jobs:
 
       - name: Generate Signing Key
         run: |
-          keytool -genkey -v -keystore android/app/my-release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias my-key-alias -storepass 123456 -keypass 123456 -dname "CN=App, OU=Dev, O=Studio, L=City, S=State, C=IN"
+          keytool -genkey -v -keystore $GITHUB_WORKSPACE/android/app/my-release-key.jks -keyalg RSA -keysize 2048 -validity 10000 -alias my-key-alias -storepass 123456 -keypass 123456 -dname "CN=App, OU=Dev, O=Studio, L=City, S=State, C=IN"
 
       - name: Configure Signing & Build AAB
         run: |
           cd android
           ./gradlew bundleRelease \
-            -Pandroid.injected.signing.store.file=my-release-key.jks \
+            -Pandroid.injected.signing.store.file=$GITHUB_WORKSPACE/android/app/my-release-key.jks \
             -Pandroid.injected.signing.store.password=123456 \
             -Pandroid.injected.signing.key.alias=my-key-alias \
             -Pandroid.injected.signing.key.password=123456
